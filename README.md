@@ -3,6 +3,7 @@
 App web para registrar las paradas de las máquinas **WECO** y **PONY** de la línea de empaque de arándano, por fecha y turno (Día / Noche).
 
 - `index.html`: la app completa (un solo archivo). Funciona en iPhone, Android, tablets, PDA y computadora.
+- `lib/`: jsPDF y jsPDF-AutoTable (licencia MIT), para crear el reporte del turno en PDF.
 - `supabase/configuracion.sql`: crea las tablas de la base de datos en Supabase (ya ejecutado en el proyecto PONYWECO).
 
 ## Dónde se guardan los registros

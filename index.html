@@ -104,7 +104,7 @@ button.row:active,a.row:active{background:var(--fill)}
 /* controles */
 input,select,textarea{border:0;background:transparent;border-radius:10px;min-height:44px;width:100%;padding:6px 0;outline:none;-webkit-appearance:none;appearance:none}
 .row input,.row select{text-align:right;width:auto;max-width:62%;color:var(--tintTxt);font-weight:500}
-.row input[type=time],.row input[type=date]{background:var(--fill);color:var(--ink);padding:6px 12px;border-radius:10px;min-height:40px;font-variant-numeric:tabular-nums;text-align:center}
+.row input[type=date]{background:var(--fill);color:var(--ink);padding:6px 12px;border-radius:10px;min-height:40px;font-variant-numeric:tabular-nums;text-align:center}
 .row select{padding-right:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='16' viewBox='0 0 10 16'%3E%3Cpath d='M1 6l4-4 4 4M1 10l4 4 4-4' fill='none' stroke='%238e8e93' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right center/10px 16px no-repeat;text-overflow:ellipsis}
 .row select option{color:#111}
 textarea{min-height:66px;resize:vertical;padding:2px 0;line-height:1.4}
@@ -294,12 +294,66 @@ table.rt{border-collapse:collapse;width:100%;font-size:15px}
 .plusrow .btn{margin:10px 16px 14px}
 .code{width:40px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px;flex:none}
 
+/* horas en formato de 24 horas */
+.row input.h24{background:var(--fill);color:var(--ink);padding:6px 12px;border-radius:10px;min-height:40px;width:92px;font-variant-numeric:tabular-nums;text-align:center;letter-spacing:.02em}
+.row input.h24.bad{background:var(--badbg);color:var(--bad);box-shadow:inset 0 0 0 1.5px var(--bad)}
+
+/* panel de indicadores */
+:root{--c1:#5856D6;--c2:#0089A0;--grid:#E4E4E9}
+:root[data-theme=dark]{--c1:#7A78F0;--c2:#0E97A6;--grid:#323236}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--c1:#7A78F0;--c2:#0E97A6;--grid:#323236}}
+.vseg{max-width:420px;margin:0 0 18px}
+.vseg a{display:grid;place-items:center;border-radius:9px;font-size:15px;font-weight:600;min-height:34px;padding:6px 12px;text-decoration:none}
+.vseg a.on{background:var(--thumb);box-shadow:0 2px 8px rgba(0,0,0,.12),0 .5px 1px rgba(0,0,0,.1)}
+.pctl{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card);border-radius:22px;padding:12px 16px;margin-bottom:22px}
+.pctl .seg{flex:0 1 220px}
+.pnav{display:flex;align-items:center;gap:4px;flex:1 1 230px;justify-content:flex-end}
+.pnav b{font-size:16px;text-align:center;flex:0 1 auto;min-width:150px}
+.pnav button{border:0;background:var(--fill);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
+.pnav button:disabled{opacity:.35;cursor:not-allowed}
+.pnav svg{width:20px;height:20px}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:22px}
+@media (min-width:900px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pc{background:var(--card);border-radius:22px;padding:16px}
+.pc h3{font-size:17px}
+.pc>p{margin:2px 0 10px;font-size:14px;color:var(--mut)}
+.pc svg.ch{display:block;width:100%;overflow:visible}
+.pc svg.ch text{font-size:12px;fill:var(--mut);font-variant-numeric:tabular-nums}
+.pc svg.ch text.v{fill:var(--ink);font-weight:700;stroke:var(--card);stroke-width:4px;paint-order:stroke;stroke-linejoin:round}
+.pc .hit{fill:transparent;outline-offset:-2px}
+.pc .hit:hover{fill:var(--fill);fill-opacity:.55}
+.key{display:flex;gap:16px;font-size:14px;color:var(--mut);margin:0 0 10px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.hb{display:grid;gap:12px}
+.hb .it{display:grid;gap:4px;border-radius:8px}
+.hb .it>span{font-size:14px}
+.hb .ln2{display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:8px;align-items:center}
+.hb .ln2 i{display:block;height:12px;border-radius:0 4px 4px 0;min-width:2px}
+.hb .ln2 i.z{min-width:0}
+.hb .ln2 b{font-size:14px;text-align:right;white-space:nowrap}
+.hb.two2 .it{gap:2px}
+.cmp{margin-top:12px}
+@media (min-width:900px){.pc.wide{grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}.pc.wide h3,.pc.wide>p{grid-column:1 / -1}.pc.wide .cmp{margin-top:-6px}}
+.dl{font-size:13px;font-weight:600;color:var(--mut)}
+.dl.g{color:var(--ok)}.dl.b{color:var(--bad)}
+.tip{position:fixed;z-index:90;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:7px 11px;border-radius:10px;pointer-events:none;white-space:pre-line;max-width:240px;font-variant-numeric:tabular-nums}
+details.tbl summary{cursor:pointer;padding:14px 16px;font-weight:600;color:var(--tintTxt)}
+.scroll{overflow-x:auto}
+
+/* pdf */
+.shead{align-items:center}
+.pdfb{border:0;background:var(--card);color:var(--tintTxt);border-radius:99px;min-height:36px;padding:0 14px;font-size:14px;font-weight:700}
+#dPdf{width:min(420px,calc(100% - 32px))}
+#dPdf .sb{display:grid;gap:10px}
+#dPdf p{margin:0 0 6px;color:var(--mut);font-size:15px;text-align:center;overflow-wrap:anywhere}
+@media (max-width:699px){#dPdf{width:100%}}
+
 /* pantallas medianas y pequeñas (tablets, teléfonos, PDAs) */
 @media (max-width:820px){.two{grid-template-columns:1fr;gap:0}}
 @media (max-width:380px){
  body{font-size:16px}
  .row{padding:8px 12px;gap:10px}
- .row input[type=time],.row input[type=date]{padding:6px 8px}
+ .row input[type=date]{padding:6px 8px}
  .tabs a{font-size:10px}
  .tabs a svg{width:22px;height:22px}
  .mach .stats div{padding:0 9px}
@@ -341,6 +395,7 @@ table.rt{border-collapse:collapse;width:100%;font-size:15px}
     <div class="sec">
       <div class="hd"><span>Más opciones</span></div>
       <div class="group">
+        <a class="row ic" href="#panel"><span class="ico" style="background:#5856D6"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-9"/></svg></span><span class="lab">Panel de indicadores</span><svg class="chev" viewBox="0 0 9 15"><path d="M1.5 1.5l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a class="row ic" href="#historial"><span class="ico" style="background:#FF9500"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><span class="lab">Historial y resumen</span><svg class="chev" viewBox="0 0 9 15"><path d="M1.5 1.5l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a class="row ic" href="#catalogos"><span class="ico" style="background:#8E8E93"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1.2" fill="#fff"/><circle cx="3.5" cy="12" r="1.2" fill="#fff"/><circle cx="3.5" cy="18" r="1.2" fill="#fff"/></svg></span><span class="lab">Operadores y tipos de parada</span><svg class="chev" viewBox="0 0 9 15"><path d="M1.5 1.5l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
@@ -356,8 +411,8 @@ table.rt{border-collapse:collapse;width:100%;font-size:15px}
           <div class="group">
             <label class="row"><span class="lab">Fecha</span><input type="date" id="rFecha"></label>
             <div class="row"><span class="lab">Turno</span><div class="seg" id="rTurno" style="width:min(200px,55%)"><button data-t="D">Día</button><button data-t="N">Noche</button></div></div>
-            <label class="row"><span class="lab">Inicio de proceso</span><input type="time" id="rIni"></label>
-            <label class="row"><span class="lab">Fin de proceso</span><input type="time" id="rFin"></label>
+            <label class="row"><span class="lab">Inicio de proceso</span><input type="text" class="h24" id="rIni" inputmode="numeric" maxlength="5" placeholder="hh:mm" autocomplete="off" enterkeyhint="done"></label>
+            <label class="row"><span class="lab">Fin de proceso</span><input type="text" class="h24" id="rFin" inputmode="numeric" maxlength="5" placeholder="hh:mm" autocomplete="off" enterkeyhint="done"></label>
           </div>
           <p class="foot-note" id="rState"></p>
         </div>
@@ -373,7 +428,8 @@ table.rt{border-collapse:collapse;width:100%;font-size:15px}
           <button class="btn" id="bDraft">Guardar borrador</button>
           <button class="btn ok" id="bClose">Guardar reporte</button>
           <button class="btn" id="bXlsR"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Excel</button>
-          <button class="btn warn" id="bDelR">Eliminar</button>
+          <button class="btn" id="bPdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></svg>PDF</button>
+          <button class="btn warn" id="bDelR" style="grid-column:1 / 3">Eliminar</button>
         </div>
       </div>
       <div class="col2">
@@ -385,8 +441,19 @@ table.rt{border-collapse:collapse;width:100%;font-size:15px}
     </div>
   </section>
 
+  <!-- Panel de indicadores -->
+  <section class="view" id="vPanel">
+    <div class="seg vseg"><a href="#panel" class="on" aria-current="page">Indicadores</a><a href="#historial">Reportes</a></div>
+    <div class="pctl">
+      <div class="seg" id="pPer"><button data-p="S">Semana</button><button data-p="M">Mes</button></div>
+      <div class="pnav"><button id="pPrev" aria-label="Periodo anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b id="pLab" aria-live="polite"></b><button id="pNext" aria-label="Periodo siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </div>
+    <div id="pBody"></div>
+  </section>
+
   <!-- Historial -->
   <section class="view" id="vHist">
+    <div class="seg vseg"><a href="#panel">Indicadores</a><a href="#historial" class="on" aria-current="page">Reportes</a></div>
     <div class="sec">
       <div class="hd"><span>Filtros</span></div>
       <div class="group hctl">
@@ -457,8 +524,8 @@ table.rt{border-collapse:collapse;width:100%;font-size:15px}
       <div class="sec">
         <div class="hd"><span>Horario de la parada</span></div>
         <div class="group">
-          <label class="row"><span class="lab">Hora inicio</span><input type="time" id="pIni" required></label>
-          <label class="row"><span class="lab">Hora fin</span><input type="time" id="pFin" required></label>
+          <label class="row"><span class="lab">Hora inicio</span><input type="text" class="h24" id="pIni" inputmode="numeric" maxlength="5" placeholder="hh:mm" autocomplete="off" enterkeyhint="done" required></label>
+          <label class="row"><span class="lab">Hora fin</span><input type="text" class="h24" id="pFin" inputmode="numeric" maxlength="5" placeholder="hh:mm" autocomplete="off" enterkeyhint="done" required></label>
           <div class="row"><span class="lab">Minutos</span><span class="mins num" id="pMin">—</span></div>
         </div>
       </div>
@@ -487,6 +554,12 @@ table.rt{border-collapse:collapse;width:100%;font-size:15px}
       <button type="button" class="btn warn" id="bDelP" style="width:100%;margin-top:10px" hidden>Eliminar parada</button>
     </div>
   </form>
+</dialog>
+
+<!-- Reporte en PDF -->
+<dialog id="dPdf" aria-labelledby="pdfT">
+  <div class="sh"><i class="grab"></i><button type="button" class="tb l" id="pdfX">Cerrar</button><h2 id="pdfT">Reporte en PDF</h2><span></span></div>
+  <div class="sb"><p id="pdfN"></p><button type="button" class="btn pri" id="pdfS">Compartir (WhatsApp, correo…)</button><button type="button" class="btn" id="pdfD">Descargar PDF</button></div>
 </dialog>
 
 <div class="toast glass" id="toast" role="status" aria-live="polite"></div>
@@ -544,6 +617,8 @@ function metrics(r){
   const disp=proc?Math.max(0,(proc-paro)/proc*100):null;
   return{st,paro,bruto,proc,disp,abiertas:st.filter(p=>!p.res).length};
 }
+/* un turno recién abierto (sin paradas y sin hora de fin) todavía no cuenta para promedios */
+const conDatos=L=>L.all.length>0||L.proc>0;
 const LCACHE={};let lgen=0;
 function lineStats(f,t,only){
   const key=f+"_"+t+"_"+(only||"")+"_"+lgen;if(LCACHE[key])return LCACHE[key];
@@ -707,18 +782,40 @@ function showBanner(t){const b=$("banner");b.textContent=t;b.hidden=false}
 function hideBanner(){$("banner").hidden=true}
 let tt;function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2600)}
 
+/* ---------- horas en formato de 24 horas (no depende del idioma del equipo) ---------- */
+const okH=v=>/^([01]\d|2[0-3]):[0-5]\d$/.test(v);
+const tv=id=>okH($(id).value)?$(id).value:"";              // hora completa y válida, o vacío
+const badH=id=>$(id).value!==""&&!okH($(id).value);
+function fmtH(v){
+  if(/^\d:/.test(v))v="0"+v;
+  let d=v.replace(/\D/g,"");
+  if(d&&d[0]>"2")d="0"+d;
+  d=d.slice(0,4);
+  return d.length>2?d.slice(0,2)+":"+d.slice(2):d;
+}
+const markH=e=>{const v=e.value,b=v.length>=5?!okH(v):(v.length>=2&&Number(v.slice(0,2))>23)||Number(v[3])>5;e.classList.toggle("bad",b);e.setAttribute("aria-invalid",b?"true":"false")};
+function setH(id,v){$(id).value=v||"";markH($(id))}
+["rIni","rFin","pIni","pFin"].forEach(id=>{const e=$(id);
+  e.addEventListener("focus",()=>setTimeout(()=>{if(document.activeElement===e)e.select()},0));
+  e.addEventListener("input",ev=>{
+    const del=ev.inputType&&ev.inputType.startsWith("delete");
+    if(!del&&e.selectionStart===e.value.length)e.value=fmtH(e.value);
+    markH(e)});
+  e.addEventListener("blur",()=>{if(/^\d{2}$/.test(e.value)&&Number(e.value)<24)e.value+=":00";else if(e.value)e.value=fmtH(e.value);markH(e);if(badH(id))e.classList.add("bad");e.dispatchEvent(new Event("h24"))});
+});
+
 /* ---------- rutas ---------- */
 function route(){
   const h=(location.hash||"#inicio").slice(1).toLowerCase();
-  view={inicio:"vInicio",weco:"vReporte",pony:"vReporte",historial:"vHist",catalogos:"vCat"}[h]||"vInicio";
+  view={inicio:"vInicio",weco:"vReporte",pony:"vReporte",historial:"vHist",panel:"vPanel",catalogos:"vCat"}[h]||"vInicio";
   if(h==="weco"||h==="pony")maq=h.toUpperCase();
   document.body.dataset.maq=view==="vReporte"?maq:"";
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id===view));
-  const tab=view==="vReporte"?maq.toLowerCase():{vInicio:"inicio",vHist:"historial",vCat:"catalogos"}[view];
+  const tab=view==="vReporte"?maq.toLowerCase():{vInicio:"inicio",vHist:"historial",vPanel:"historial",vCat:"catalogos"}[view];
   document.querySelectorAll("#tabs a").forEach(a=>{const on=a.dataset.v===tab;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   $("bBack").hidden=view!=="vReporte";
   $("bAdd").hidden=view!=="vReporte";
-  const T={vInicio:["Paradas de máquina","Elige la máquina a inspeccionar"],vReporte:[maq,"Registro de paradas del turno"],vHist:["Historial","Reportes y resumen de paradas"],vCat:["Catálogos","Operadores y tipos de parada"]}[view];
+  const T={vInicio:["Paradas de máquina","Elige la máquina a inspeccionar"],vReporte:[maq,"Registro de paradas del turno"],vPanel:["Indicadores","Semana y mes de la línea WECO + PONY"],vHist:["Historial","Reportes y resumen de paradas"],vCat:["Catálogos","Operadores y tipos de parada"]}[view];
   $("hTitle").textContent=T[0];$("hSub").textContent=T[1];$("nTitle").textContent=T[0];
   render();window.scrollTo(0,0);onScroll();
 }
@@ -733,6 +830,7 @@ function render(){
   renderInicio();
   if(view==="vReporte")renderReporte();
   if(view==="vHist")renderHist();
+  if(view==="vPanel")panelKeep();
   if(view==="vCat")renderCat();
 }
 const conveyor=()=>`<svg class="conv" viewBox="0 0 300 60" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="10" y="34" width="280" height="10" rx="5" fill="#fff" opacity=".28"/><circle cx="20" cy="39" r="8" fill="#fff" opacity=".9"/><circle cx="280" cy="39" r="8" fill="#fff" opacity=".9"/>${[58,92,126,160,194,228].map((x,i)=>`<rect x="${x-14}" y="16" width="28" height="18" rx="5" fill="#fff" opacity="${.5+i%2*.3}"/>${[0,1,2].map(k=>`<circle cx="${x-8+k*8}" cy="13" r="4.2" fill="#1d1b4f" opacity=".85"/>`).join("")}`).join("")}</svg>`;
@@ -754,11 +852,11 @@ function renderReporte(){
   const r=cur(),k=metrics(r),closed=r&&r.estado==="cerrado",ro=closed||!canWrite;
   if(document.activeElement!==$("rFecha"))$("rFecha").value=fecha;
   [...$("rTurno").children].forEach(b=>b.classList.toggle("on",b.dataset.t===turno));
-  if(document.activeElement!==$("rIni"))$("rIni").value=r?.ini||"";
-  if(document.activeElement!==$("rFin"))$("rFin").value=r?.fin||"";
+  if(document.activeElement!==$("rIni"))setH("rIni",r?.ini);
+  if(document.activeElement!==$("rFin"))setH("rFin",r?.fin);
   $("rIni").disabled=$("rFin").disabled=ro;
   $("rChip").innerHTML=!r?"":closed?`<span class="chip done">Guardado</span>`:`<span class="chip draft">Borrador</span>`;
-  $("rState").textContent=!r?"Aún no hay registro para este turno. Ingrese la hora de inicio de proceso o añada una parada.":closed?"El reporte está cerrado. Puede reabrirlo para corregir.":"Se guarda automáticamente · última modificación "+(r.act?new Date(r.act).toLocaleString("es-PE",{dateStyle:"short",timeStyle:"short"}):"—");
+  $("rState").textContent=!r?"Aún no hay registro para este turno. Ingrese la hora de inicio de proceso o añada una parada.":closed?"El reporte está cerrado. Puede reabrirlo para corregir.":"Se guarda automáticamente · última modificación "+(r.act?new Date(r.act).toLocaleString("es-PE",{dateStyle:"short",timeStyle:"short",hourCycle:"h23"}):"—");
   const L=lineStats(fecha,turno),om=other(maq);
   const mySim=k.st.reduce((a,p)=>a+(L.sim[maq+"/"+p.id]?.min||0),0);
   $("rFigs").innerHTML=[["Paradas",k.st.length,"",k.abiertas?k.abiertas+" sin resolver":""],["Tiempo parado",k.paro,"min",k.bruto>k.paro?(k.bruto-k.paro)+" min cruzados, sin duplicar":""],["Proceso",k.proc==null?"—":hhmm(k.proc),"",""],["Disponibilidad",k.disp==null?"—":k.disp.toFixed(1),k.disp==null?"":"%",""]].map(([a,b,c,s])=>`<div class="fig"><div class="k"><i></i>${a}</div><div class="v num">${esc(b)}<small>${c}</small></div><div class="s" style="color:var(--mut)">${esc(s)}</div></div>`).join("");
@@ -786,18 +884,21 @@ function renderReporte(){
   $("bClose").textContent=closed?"Reabrir reporte":"Guardar reporte";$("bClose").disabled=!canWrite;
   $("bClose").style.gridColumn=closed?"1 / 3":"";
   $("bDelR").hidden=!r||closed||!canWrite;
-  $("bXlsR").disabled=!r;
-  $("bXlsR").style.gridColumn=(!r||closed||!canWrite)?"1 / 3":"";
+  $("bXlsR").disabled=$("bPdf").disabled=!MAQS.some(m=>L.per[m].r);
 }
 $("rFecha").onchange=e=>{if(e.target.value){fecha=e.target.value;render()}};
 $("rTurno").onclick=e=>{const t=e.target.dataset.t;if(t){turno=t;render()}};
-$("rIni").onchange=e=>putReport(rid(),{ini:e.target.value});
-$("rFin").onchange=e=>putReport(rid(),{fin:e.target.value});
-$("bDraft").onclick=async()=>{if(await putReport(rid(),{ini:$("rIni").value,fin:$("rFin").value,estado:"borrador"}))toast("Borrador guardado")};
+[["rIni","ini"],["rFin","fin"]].forEach(([i,k])=>{
+  const save=()=>{const v=$(i).value;if((v===""||okH(v))&&v!==(cur()?.[k]||""))putReport(rid(),{[k]:v})};
+  $(i).addEventListener("input",()=>{if(okH($(i).value))save()});
+  $(i).addEventListener("h24",()=>{if(badH(i)){toast("Hora no válida: use 24 horas, de 00:00 a 23:59");setH(i,cur()?.[k])}else save()});
+  $(i).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$(i).blur()}});
+});
+$("bDraft").onclick=async()=>{if(await putReport(rid(),{ini:tv("rIni"),fin:tv("rFin"),estado:"borrador"}))toast("Borrador guardado")};
 $("bClose").onclick=async()=>{
   const r=cur();
   if(r&&r.estado==="cerrado"){if(await putReport(rid(),{estado:"borrador"}))toast("Reporte reabierto");return}
-  const ini=$("rIni").value,fin=$("rFin").value;
+  const ini=tv("rIni"),fin=tv("rFin");
   if(!ini||!fin){toast("Ingrese la hora de inicio y fin de proceso");(ini?$("rFin"):$("rIni")).focus();return}
   const k=metrics({...r,ini,fin});const proc=diff(ini,fin);
   if(k.paro>proc){toast("Los minutos de parada superan el tiempo de proceso");return}
@@ -817,11 +918,11 @@ function fillSelects(){
   $("pOp").innerHTML=`<option value="">Seleccionar</option>`+cat.ops.map(o=>`<option value="${esc(o.dni)}">${esc(o.n)}</option>`).join("");
 }
 function upd(){
-  const m=diff($("pIni").value,$("pFin").value);$("pMin").textContent=m==null?"—":m+" min";
+  const m=diff(tv("pIni"),tv("pFin"));$("pMin").textContent=m==null?"—":m+" min";
   const o=opOf($("pOp").value);
   $("pSign").innerHTML=o?`<span>Firma <em>${esc(o.f)}</em></span><span class="num">DNI ${esc(o.dni)}</span>`:`<span>Elige quién atendió la parada</span>`;
   [...$("pRes").children].forEach(b=>b.classList.toggle("on",Number(b.dataset.v)===resuelto));
-  const pi=$("pIni").value,pf=$("pFin").value,box=$("pSim");box.hidden=true;
+  const pi=tv("pIni"),pf=tv("pFin"),box=$("pSim");box.hidden=true;
   if(pi&&pf&&m){const an=BASE[turno]||"00:00",s=diff(an,pi),e=s+m,msg=[];
     const ro=reports[other(maq)+"_"+fecha+"_"+turno];
     ivOf(ro,an).forEach(x=>{const o=Math.max(0,Math.min(e,x.e)-Math.max(s,x.s));if(o)msg.push(`${other(maq)} tuvo una parada de ${x.p.ini} a ${x.p.fin} (${tipo(x.p.tipo)?.d||x.p.tipo}): ${o} min coinciden y en la línea se contarán una sola vez.`)});
@@ -832,7 +933,7 @@ function openForm(id){
   fillSelects();const r=cur();edit=id||null;$("pErr").textContent="";
   const p=id?r.paradas[id]:null;
   $("dTitle").textContent=(p?"Editar parada":"Nueva parada")+" · "+maq;
-  $("pIni").value=p?.ini||hm(new Date());$("pFin").value=p?.fin||"";
+  setH("pIni",p?.ini||hm(new Date()));setH("pFin",p?.fin);
   $("pTipo").value=p?.tipo||"";$("pDesc").value=p?.desc||"";$("pAcc").value=p?.acc||"";
   let last="";try{last=localStorage.getItem(LS+".op")||""}catch(e){}
   $("pOp").value=p?.dni||last;resuelto=p?(p.res?1:0):1;
@@ -843,11 +944,12 @@ function openForm(id){
 $("bAdd").onclick=()=>openForm();
 $("rStops").onclick=e=>{const b=e.target.closest(".stop");if(b)openForm(b.dataset.id)};
 $("bX").onclick=closeDlg;
-["pIni","pFin","pOp"].forEach(i=>{$(i).addEventListener("input",upd);$(i).addEventListener("change",upd)});
+["pIni","pFin","pOp"].forEach(i=>{$(i).addEventListener("input",upd);$(i).addEventListener("change",upd);$(i).addEventListener("h24",upd)});
 $("pRes").onclick=e=>{const v=e.target.dataset.v;if(v!=null){resuelto=Number(v);upd()}};
 $("fP").onsubmit=async e=>{
   e.preventDefault();
-  const p={ini:$("pIni").value,fin:$("pFin").value,tipo:$("pTipo").value,desc:$("pDesc").value.trim(),acc:$("pAcc").value.trim(),dni:$("pOp").value,res:resuelto===1};
+  if(badH("pIni")||badH("pFin")){$("pErr").textContent="Hora no válida: use 24 horas, de 00:00 a 23:59.";return}
+  const p={ini:tv("pIni"),fin:tv("pFin"),tipo:$("pTipo").value,desc:$("pDesc").value.trim(),acc:$("pAcc").value.trim(),dni:$("pOp").value,res:resuelto===1};
   const miss=[[!p.ini,"hora de inicio"],[!p.fin,"hora de fin"],[!p.tipo,"tipo de parada"],[!p.desc,"descripción"],[!p.dni,"quién atendió"]].filter(x=>x[0]).map(x=>x[1]);
   if(miss.length){$("pErr").textContent="Falta: "+miss.join(", ")+".";$("pErr").scrollIntoView({block:"nearest"});return}
   p.min=diff(p.ini,p.fin);
@@ -859,7 +961,7 @@ $("fP").onsubmit=async e=>{
   const id=edit||uid();
   if(!edit)p.reg=new Date().toISOString();else p.reg=r.paradas[edit].reg||"";
   try{localStorage.setItem(LS+".op",p.dni)}catch(e){}
-  const ok=await putReport(rid(),{paradas:{[id]:p},...(r&&r.ini?{}:{ini:$("rIni").value||""})});
+  const ok=await putReport(rid(),{paradas:{[id]:p},...(r&&r.ini?{}:{ini:tv("rIni")})});
   const ro2=reports[other(maq)+"_"+fecha+"_"+turno];const an=BASE[turno]||"00:00",s0=diff(an,p.ini);
   const simo=ivOf(ro2,an).some(x=>Math.min(s0+p.min,x.e)>Math.max(s0,x.s));
   if(ok){closeDlg();toast(simo?`Parada guardada · simultánea con ${other(maq)}`:clash?"Parada guardada · se cruza con otra":"Parada guardada")}
@@ -882,21 +984,128 @@ function histGroups(){
   return Object.keys(keys).map(k=>{const[f,t]=k.split("|");return{f,t,L:lineStats(f,t,m||null)}}).sort((x,y)=>(y.f+y.t).localeCompare(x.f+x.t));
 }
 function renderHist(){
-  const gs=histGroups(),both=!$("hMaq").value;let n=0,nr=0,lin=0,dsum=0,dn=0;const byT={},byD={};
+  const gs=histGroups(),gd=gs.filter(g=>conDatos(g.L)),both=!$("hMaq").value;let n=0,nr=0,lin=0,dsum=0,dn=0;const byT={},byD={};
   gs.forEach(({L})=>{lin+=L.linea;if(L.disp!=null){dsum+=L.disp;dn++}
     L.all.forEach(x=>{nr++;const ef=L.eff[x.m+"/"+x.p.id]||0;byT[x.p.tipo]=(byT[x.p.tipo]||0)+ef;if(ef<=0)return;n++;const key=x.p.desc.toLowerCase().replace(/[.\s]+$/,"");byD[key]=byD[key]||{d:x.p.desc.replace(/[.\s]+$/,""),n:0,m:0};byD[key].n++;byD[key].m+=ef})});
-  const avg=gs.length?Math.round(lin/gs.length):null;
-  $("hFigs").innerHTML=[["Turnos",gs.length,"",""],[both?"Paradas de línea":"Paradas",n,"",both&&nr>n?nr+" registros WECO + PONY":""],[both?"Línea parada":"Tiempo parado",avg==null?"—":avg,avg==null?"":"min","promedio por turno"],["Disponibilidad",dn?(dsum/dn).toFixed(1):"—",dn?"%":"",dn?"promedio por turno":""]].map(([a,b,c,s])=>`<div class="fig"><div class="k"><i></i>${a}</div><div class="v num">${esc(b)}<small>${c}</small></div><div class="s" style="color:var(--mut)">${esc(s)}</div></div>`).join("");
+  const avg=gd.length?Math.round(lin/gd.length):null;
+  $("hFigs").innerHTML=[["Turnos",gd.length,"",gs.length>gd.length?(gs.length-gd.length)+" abierto sin paradas":""],[both?"Paradas de línea":"Paradas",n,"",both&&nr>n?nr+" registros WECO + PONY":""],[both?"Línea parada":"Tiempo parado",avg==null?"—":avg,avg==null?"":"min","promedio por turno"],["Disponibilidad",dn?(dsum/dn).toFixed(1):"—",dn?"%":"",dn?"promedio por turno":""]].map(([a,b,c,s])=>`<div class="fig"><div class="k"><i></i>${a}</div><div class="v num">${esc(b)}<small>${c}</small></div><div class="s" style="color:var(--mut)">${esc(s)}</div></div>`).join("");
   $("hSum").innerHTML=gs.length?gs.map(({f,t,L})=>{const w=L.per.WECO,p=L.per.PONY;const cell=x=>x?(x.r?x.paro:"—"):"—";return`<tr><td>${esc(fmtDL(f).replace(/\/\d{4}$/,""))}<small style="display:block;color:var(--mut);font-size:12px">${esc(TURNO[t]||t)}</small></td><td class="n">${cell(w)}</td><td class="n">${cell(p)}</td><td class="n sim">${both?L.simMin:"—"}</td><td class="n lin">${L.linea}</td><td class="n">${L.disp==null?"—":L.disp.toFixed(1)+"%"}</td></tr>`}).join(""):`<tr><td colspan="6" style="color:var(--mut)">No hay reportes en este periodo.</td></tr>`;
   const tl=Object.entries(byT).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);const mx=tl[0]?.[1]||1;
   $("hBars").innerHTML=tl.length?tl.map(([c,m])=>`<div class="bar"><span>${esc(tipo(c)?.d||c)}</span><div class="tr"><i style="width:${m/mx*100}%;background:${tColor(c)}"></i></div><span class="n num">${m} min</span></div>`).join("")+`<p class="why" style="margin:2px 0 0">El tiempo simultáneo se asigna a la parada que empezó primero, así la suma por tipo es igual al tiempo de línea parada.</p>`:`<p class="foot-note" style="padding:4px 0">Sin paradas en el periodo.</p>`;
   const top=Object.values(byD).sort((a,b)=>b.n-a.n||b.m-a.m).slice(0,6);const mn=top[0]?.n||1;
   $("hTop").innerHTML=top.length?top.map(t=>`<div class="bar"><span title="${esc(t.d)}">${esc(t.d)}</span><div class="tr"><i style="width:${t.n/mn*100}%;background:var(--tint)"></i></div><span class="n num">${t.n}×</span></div>`).join(""):`<p class="foot-note" style="padding:4px 0">Sin paradas en el periodo.</p>`;
   $("hCount").textContent=gs.length?gs.length+(gs.length===1?" turno":" turnos"):"";
-  $("hRows").innerHTML=gs.length?gs.map(({f,t,L})=>`<div class="shead"><span><b>${esc(fmtDL(f))}</b> · turno ${esc((TURNO[t]||t).toLowerCase())}</span><span class="num">${both?"Línea":"Parado"} <b>${L.linea} min</b>${L.simMin?` · ${L.simMin} simultáneos`:""}${L.disp==null?"":` · ${L.disp.toFixed(1)}% disp.`}</span></div>`+L.ms.filter(m=>L.per[m].r).map(m=>{const r=L.per[m].r;return`<button class="row hrow" data-id="${esc(m+"_"+f+"_"+t)}"><span class="mpill t-${m.toLowerCase()}">${esc(m)}</span><span class="lab"><b>${L.per[m].n} ${L.per[m].n===1?"parada":"paradas"}</b><small>${r.estado==="cerrado"?"Guardado":"Borrador"}${r.ini?` · ${esc(r.ini)}–${esc(r.fin||"…")}`:""}</small></span><span class="num"><b>${L.per[m].paro} min</b><small>${metrics(r).disp==null?"—":metrics(r).disp.toFixed(1)+"% disp."}</small></span>${CHEV}</button>`}).join("")).join(""):`<div class="empty"><p>No hay reportes en este periodo.</p></div>`;
+  $("hRows").innerHTML=gs.length?gs.map(({f,t,L})=>`<div class="shead"><span><b>${esc(fmtDL(f))}</b> · turno ${esc((TURNO[t]||t).toLowerCase())}</span><span class="num">${both?"Línea":"Parado"} <b>${L.linea} min</b>${L.simMin?` · ${L.simMin} simultáneos`:""}${L.disp==null?"":` · ${L.disp.toFixed(1)}% disp.`}</span><button class="pdfb" data-pdf="${esc(f+"|"+t)}">PDF</button></div>`+L.ms.filter(m=>L.per[m].r).map(m=>{const r=L.per[m].r;return`<button class="row hrow" data-id="${esc(m+"_"+f+"_"+t)}"><span class="mpill t-${m.toLowerCase()}">${esc(m)}</span><span class="lab"><b>${L.per[m].n} ${L.per[m].n===1?"parada":"paradas"}</b><small>${r.estado==="cerrado"?"Guardado":"Borrador"}${r.ini?` · ${esc(r.ini)}–${esc(r.fin||"…")}`:""}</small></span><span class="num"><b>${L.per[m].paro} min</b><small>${metrics(r).disp==null?"—":metrics(r).disp.toFixed(1)+"% disp."}</small></span>${CHEV}</button>`}).join("")).join(""):`<div class="empty"><p>No hay reportes en este periodo.</p></div>`;
 }
 ["hMaq","hDesde","hHasta"].forEach(i=>$(i).addEventListener("change",renderHist));
-$("hRows").onclick=e=>{const tr=e.target.closest("[data-id]");if(!tr)return;const r=reports[tr.dataset.id];if(!r)return;fecha=r.fecha;turno=r.turno;location.hash=r.maq.toLowerCase()};
+$("hRows").onclick=e=>{const pb=e.target.closest("[data-pdf]");if(pb){openPDF(...pb.dataset.pdf.split("|"));return}const tr=e.target.closest("[data-id]");if(!tr)return;const r=reports[tr.dataset.id];if(!r)return;fecha=r.fecha;turno=r.turno;location.hash=r.maq.toLowerCase()};
+
+/* ---------- panel de indicadores ---------- */
+const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+let perTipo="S",perAnc=null,panelW=0;
+const dOf=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+function perRange(tp,anc){
+  const d=dOf(anc);
+  if(tp==="M"){const a=new Date(d.getFullYear(),d.getMonth(),1),b=new Date(d.getFullYear(),d.getMonth()+1,0);return{a,b,lab:MESES[a.getMonth()]+" "+a.getFullYear()}}
+  const a=addD(d,-((d.getDay()+6)%7)),b=addD(a,6);
+  return{a,b,lab:a.getDate()+(a.getMonth()!==b.getMonth()?" "+MESES[a.getMonth()].slice(0,3):"")+" – "+b.getDate()+" "+MESES[b.getMonth()].slice(0,3)+" "+b.getFullYear()};
+}
+/* Cada turno se calcula por separado (WECO contra PONY de la misma fecha y turno);
+   aquí solo se promedian o suman los resultados ya calculados de cada turno. */
+function perStats(a,b){
+  const A=ymd(a),B=ymd(b),keys={};
+  Object.values(reports).forEach(r=>{if(r&&r.fecha>=A&&r.fecha<=B)keys[r.fecha+"|"+r.turno]=1});
+  const nw=()=>({n:0,lin:0,ds:0,dn:0,par:0});
+  const o={tot:nw(),D:nw(),N:nw(),dias:{},tipos:{},abiertas:0};
+  Object.keys(keys).forEach(k=>{const[f,t]=k.split("|"),L=lineStats(f,t);if(!conDatos(L))return;
+    const par=L.all.filter(x=>(L.eff[x.m+"/"+x.p.id]||0)>0).length;
+    [o.tot,o[t],o.dias[f]=o.dias[f]||nw()].forEach(z=>{if(!z)return;z.n++;z.lin+=L.linea;z.par+=par;if(L.disp!=null){z.ds+=L.disp;z.dn++}});
+    L.all.forEach(x=>{if(!x.p.res)o.abiertas++;const T=o.tipos[x.p.tipo]=o.tipos[x.p.tipo]||{lin:0,WECO:0,PONY:0};T.lin+=L.eff[x.m+"/"+x.p.id]||0});
+    MAQS.forEach(m=>{const Lm=lineStats(f,t,m);Lm.all.forEach(x=>{o.tipos[x.p.tipo][m]+=Lm.eff[m+"/"+x.p.id]||0})});
+  });
+  return o;
+}
+const pr=(z)=>z.n?z.lin/z.n:null,dsp=z=>z.dn?z.ds/z.dn:null;
+function niceStep(mx,n){const c=[5,10,15,30,60,120,180,240,300,600,1200,2400];return c.find(s=>mx/s<=n)||Math.ceil(mx/n/600)*600}
+function colPath(x,y,w,h){const r=Math.min(4,h,w/2);return`M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`}
+function dayChart(days,o,kind,W){
+  const H=190,l=kind==="d"?40:34,r=10,t=22,b=days.length<=7?40:26,iw=W-l-r,ih=H-t-b,bw=iw/days.length;
+  const val=f=>{const z=o.dias[f];return!z?null:kind==="d"?dsp(z):z.lin};
+  const vs=days.map(val),have=vs.filter(v=>v!=null);
+  let lo=0,hi,st;
+  if(kind==="d"){lo=have.length?Math.max(0,Math.floor((Math.min(...have)-5)/10)*10):0;hi=100;st=(hi-lo)<=30?10:(hi-lo)<=60?20:25;if((hi-lo)%st)lo=Math.max(0,hi-Math.ceil((hi-lo)/st)*st)}
+  else{const m=Math.max(1,...have);st=niceStep(m,4);hi=Math.ceil(m/st)*st}
+  const y=v=>t+ih-(v-lo)/(hi-lo)*ih,cx=i=>l+bw*i+bw/2;let s="";
+  for(let v=lo;v<=hi+.01;v+=st)s+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${l-6}" y="${y(v)+4}" text-anchor="end">${v}${kind==="d"?"%":""}</text>`;
+  const wk=days.length<=7;
+  days.forEach((f,i)=>{const d=dOf(f);if(wk||i===0||(i+1)%5===0&&days.length-i>2||i===days.length-1)s+=wk?`<text x="${cx(i)}" y="${H-22}" text-anchor="middle">${DIAS[d.getDay()]}</text><text x="${cx(i)}" y="${H-7}" text-anchor="middle">${d.getDate()}</text>`:`<text x="${cx(i)}" y="${H-6}" text-anchor="middle">${d.getDate()}</text>`});
+  days.forEach((f,i)=>{const z=o.dias[f];if(!z)return;s+=`<rect class="hit" x="${l+bw*i}" y="${t}" width="${bw}" height="${ih}" tabindex="0" role="img" data-tip="${esc(fmtDL(f)+"\n"+(z.n===1?"1 turno":z.n+" turnos")+"\nLínea parada: "+z.lin+" min\nDisponibilidad: "+(dsp(z)==null?"sin hora de fin":dsp(z).toFixed(1)+"%"))}" aria-label="${esc(fmtDL(f)+", línea parada "+z.lin+" minutos, disponibilidad "+(dsp(z)==null?"sin dato":dsp(z).toFixed(1)+" por ciento"))}"/>`});
+  const lab=(i,v,dn)=>`<text class="v" pointer-events="none" x="${Math.max(l+14,Math.min(W-r-14,cx(i)))}" y="${y(v)+(dn?20:-9)}" text-anchor="middle">${kind==="d"?v.toFixed(1)+"%":v}</text>`;
+  if(kind==="d"){
+    let p="",on=false;vs.forEach((v,i)=>{if(v==null){on=false;return}p+=(on?"L":"M")+cx(i)+","+y(v);on=true});
+    s+=`<path d="${p}" fill="none" stroke="var(--c1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" pointer-events="none"/>`;
+    vs.forEach((v,i)=>{if(v!=null)s+=`<circle cx="${cx(i)}" cy="${y(v)}" r="4.5" fill="var(--c1)" stroke="var(--card)" stroke-width="2" pointer-events="none"/>`});
+    const last=vs.reduce((a,v,i)=>v!=null?i:a,-1),mn=have.length?vs.indexOf(Math.min(...have)):-1;
+    [...new Set([last,mn])].forEach((i,k,a)=>{if(i>=0&&!(k&&Math.abs(cx(a[0])-cx(i))<46))s+=lab(i,vs[i],i===mn&&have.length>1)});
+  }else{
+    const w=Math.min(24,bw-2);
+    vs.forEach((v,i)=>{if(v)s+=`<path d="${colPath(cx(i)-w/2,y(v),w,y(0)-y(v))}" fill="var(--c1)" pointer-events="none"/>`});
+    if(wk)vs.forEach((v,i)=>{if(v)s+=lab(i,v)});else if(have.length&&Math.max(...have)>0){const i=vs.indexOf(Math.max(...have));s+=lab(i,vs[i])}
+  }
+  return`<svg class="ch" viewBox="0 0 ${W} ${H}" height="${H}" role="group">${s}</svg>`;
+}
+function delta(now,prev,un,upGood){
+  if(now==null||prev==null)return"";const d=now-prev,vs=perTipo==="S"?"semana anterior":"mes anterior";
+  if(Math.abs(d)<.05)return`<span class="dl">Igual que la ${vs}</span>`.replace("la mes","el mes");
+  return`<span class="dl ${(d>0)===upGood?"g":"b"}">${d>0?"▲ +":"▼ −"}${Math.abs(d).toFixed(un==="min"?0:1)} ${un} vs. ${vs}</span>`;
+}
+function renderPanel(){
+  if(!perAnc){const fs=Object.values(reports).filter(r=>r&&r.fecha&&conDatos(lineStats(r.fecha,r.turno))).map(r=>r.fecha).sort();perAnc=fs.length?fs[fs.length-1]:null}
+  const hoy=ymd(new Date()),anc=perAnc||hoy,R=perRange(perTipo,anc),P=perRange(perTipo,ymd(addD(R.a,-1)));
+  [...$("pPer").children].forEach(b=>{b.classList.toggle("on",b.dataset.p===perTipo);b.setAttribute("aria-pressed",b.dataset.p===perTipo)});
+  $("pLab").textContent=R.lab;$("pNext").disabled=ymd(R.b)>=hoy;
+  const o=perStats(R.a,R.b),q=perStats(P.a,P.b),box=$("pBody");
+  if(!o.tot.n){box.innerHTML=`<div class="group empty"><p>No hay reportes en este periodo.<br>Usa las flechas para ver otro.</p></div>`;return}
+  const days=[];for(let d=R.a;d<=R.b;d=addD(d,1))days.push(ymd(d));
+  const av=pr(o.tot),ds=dsp(o.tot);
+  const fig=(k,v,u,s)=>`<div class="fig"><div class="k">${k}</div><div class="v num">${v}<small>${u}</small></div><div class="s" style="color:var(--mut)">${s}</div></div>`;
+  const cw=box.clientWidth,two=window.innerWidth>=900,W=Math.max(240,Math.floor((two?(cw-16)/2:cw)-32));panelW=cw;
+  const tl=Object.entries(o.tipos).map(([c,v])=>({c,d:tipo(c)?.d||c,...v}));
+  const byL=tl.filter(x=>x.lin>0).sort((a,b)=>b.lin-a.lin),mx=byL[0]?.lin||1,tot=o.tot.lin||1;
+  const byM=tl.filter(x=>x.WECO+x.PONY>0).sort((a,b)=>b.WECO+b.PONY-a.WECO-a.PONY),mm=Math.max(1,...byM.flatMap(x=>[x.WECO,x.PONY]));
+  const bar=(v,m,c,w)=>`<span class="ln2"><i class="${v?"":"z"}" style="width:${v/m*100}%;background:var(${c})"></i><b class="num">${v} min</b></span>`;
+  const mt=Math.max(1,pr(o.D)||0,pr(o.N)||0),nz=v=>v==null?"—":v;
+  box.innerHTML=`<div class="figs f4">${fig("Turnos registrados",o.tot.n,"",o.tot.par+(o.tot.par===1?" parada de línea":" paradas de línea"))}${fig("Línea parada por turno",Math.round(av),"min",delta(av,pr(q.tot),"min",false)||"promedio")}${fig("Disponibilidad",ds==null?"—":ds.toFixed(1),ds==null?"":"%",ds==null?"falta hora de fin de proceso":delta(ds,dsp(q.tot),"pts",true)||"promedio por turno")}${fig("Sin resolver",o.abiertas,"",o.abiertas===1?"parada pendiente":"paradas pendientes")}</div>
+  <div class="pgrid">
+  <div class="pc"><h3>Disponibilidad por día</h3><p>Promedio de los turnos de cada día</p>${dsp(o.tot)==null?`<p>Ningún turno tiene hora de fin de proceso.</p>`:dayChart(days,o,"d",W)}</div>
+  <div class="pc"><h3>Minutos de línea parada por día</h3><p>Suma de los turnos de cada día</p>${dayChart(days,o,"m",W)}</div>
+  <div class="pc"><h3>Línea parada por tipo</h3><p>Minutos del periodo, de mayor a menor</p><div class="hb">${byL.map(x=>`<div class="it" tabindex="0" data-tip="${esc(x.d+"\n"+x.lin+" min · "+(x.lin/tot*100).toFixed(0)+"% del tiempo parado")}"><span>${esc(x.d)}</span>${bar(x.lin,mx,"--c1")}</div>`).join("")||"<p>Sin paradas en el periodo.</p>"}</div></div>
+  <div class="pc"><h3>WECO y PONY por tipo</h3><p>Minutos parados de cada máquina por separado</p><div class="key"><span><i style="background:var(--c1)"></i>WECO</span><span><i style="background:var(--c2)"></i>PONY</span></div><div class="hb two2">${byM.map(x=>`<div class="it" tabindex="0" data-tip="${esc(x.d+"\nWECO: "+x.WECO+" min\nPONY: "+x.PONY+" min")}"><span>${esc(x.d)}</span>${bar(x.WECO,mm,"--c1")}${bar(x.PONY,mm,"--c2")}</div>`).join("")||"<p>Sin paradas en el periodo.</p>"}</div></div>
+  <div class="pc wide"><h3>Turno día y turno noche</h3><p>Línea parada promedio por turno</p><div class="hb">${["D","N"].map(t=>`<div class="it"><span>${TURNO[t]}</span>${o[t].n?bar(Math.round(pr(o[t])),mt,"--c1"):`<span style="color:var(--mut)">Sin reportes</span>`}</div>`).join("")}</div>
+   <table class="rt cmp"><thead><tr><th>Turno</th><th class="n">Turnos</th><th class="n">Paradas</th><th class="n">Disp.</th></tr></thead><tbody>${["D","N"].map(t=>`<tr><td>${TURNO[t]}</td><td class="n">${o[t].n}</td><td class="n">${o[t].par}</td><td class="n">${dsp(o[t])==null?"—":dsp(o[t]).toFixed(1)+"%"}</td></tr>`).join("")}</tbody></table></div>
+  </div>
+  <details class="group tbl" style="margin-bottom:22px"><summary>Ver datos por día</summary><div class="scroll"><table class="rt"><thead><tr><th>Fecha</th><th class="n">Turnos</th><th class="n">Paradas</th><th class="n">Línea parada</th><th class="n">Disp.</th></tr></thead><tbody>${days.filter(f=>o.dias[f]).map(f=>{const z=o.dias[f];return`<tr><td>${esc(fmtDL(f))}</td><td class="n">${z.n}</td><td class="n">${z.par}</td><td class="n">${z.lin} min</td><td class="n">${nz(dsp(z)==null?null:dsp(z).toFixed(1)+"%")}</td></tr>`}).join("")}</tbody></table></div></details>
+  <p class="foot-note" style="margin-bottom:22px">Si WECO y PONY paran a la misma hora del mismo turno, la línea cuenta ese tiempo una sola vez. Por eso la suma de las dos máquinas puede ser mayor que la línea parada.</p>`;
+}
+function panelKeep(){ // al sincronizar, conserva abierta la tabla y el aviso
+  const d=$("pBody").querySelector("details"),op=d&&d.open;renderPanel();const n=$("pBody").querySelector("details");if(op&&n)n.open=true;
+}
+$("pPer").onclick=e=>{const p=e.target.dataset.p;if(p){perTipo=p;hideTip();renderPanel()}};
+const movePer=s=>{const R=perRange(perTipo,perAnc||ymd(new Date()));perAnc=ymd(s<0?addD(R.a,-1):addD(R.b,1));hideTip();renderPanel()};
+$("pPrev").onclick=()=>movePer(-1);$("pNext").onclick=()=>movePer(1);
+window.addEventListener("resize",()=>{if(view==="vPanel"&&$("pBody").clientWidth!==panelW)panelKeep()});
+let tipE=null;
+function hideTip(){if(tipE){tipE.remove();tipE=null}}
+function showTip(el){
+  if(!tipE){tipE=document.createElement("div");tipE.className="tip";document.body.appendChild(tipE)}
+  tipE.textContent=el.dataset.tip;const r=el.getBoundingClientRect(),w=tipE.offsetWidth,h=tipE.offsetHeight;
+  tipE.style.left=Math.max(8,Math.min(window.innerWidth-w-8,r.left+r.width/2-w/2))+"px";
+  tipE.style.top=(r.top-h-6<60?r.bottom+6:r.top-h-6)+"px";
+}
+["pointerover","click","focusin"].forEach(ev=>$("pBody").addEventListener(ev,e=>{const el=e.target.closest("[data-tip]");if(el)showTip(el);else hideTip()}));
+$("pBody").addEventListener("pointerleave",hideTip);$("pBody").addEventListener("focusout",hideTip);
+window.addEventListener("scroll",hideTip,{passive:true});window.addEventListener("hashchange",hideTip);
 
 /* ---------- catálogos ---------- */
 function renderCat(){
@@ -947,6 +1156,82 @@ $("bXlsR").onclick=()=>{const rs=MAQS.map(m=>reports[m+"_"+fecha+"_"+turno]).fil
 $("bXlsH").onclick=()=>exportX(histSel().sort((a,b)=>(a.fecha+a.turno+a.maq).localeCompare(b.fecha+b.turno+b.maq)),`Paradas_${$("hMaq").value||"WECO-PONY"}_${$("hDesde").value}_a_${$("hHasta").value}.xlsx`);
 
 let rz;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(view==="vReporte")renderReporte()},150)});
+/* ---------- reporte del turno en PDF ---------- */
+const addJs=src=>new Promise((ok,ko)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=()=>{s.remove();ko(new Error("no cargó "+src))};document.head.appendChild(s)});
+let pdfP=null;
+function loadPDF(){
+  if(!pdfP)pdfP=(async()=>{
+    const one=async(l,c)=>{try{await addJs("lib/"+l)}catch(e){await addJs(c+l)}};
+    await one("jspdf.umd.min.js","https://cdn.jsdelivr.net/npm/jspdf@3.0.4/dist/");
+    await one("jspdf.plugin.autotable.min.js","https://cdn.jsdelivr.net/npm/jspdf-autotable@5.0.9/dist/");
+  })().catch(e=>{pdfP=null;throw e});
+  return pdfP;
+}
+/* la letra del PDF solo trae caracteres latinos */
+const lat=s=>String(s??"").replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"').replace(/[\u2010-\u2015\u2212]/g,"-").replace(/\u2026/g,"...").replace(/[^\x20-\x7E\xA0-\xFF\n]/g,"");
+function buildPDF(f,t){
+  const L=lineStats(f,t),doc=new window.jspdf.jsPDF({unit:"mm",format:"a4"}),X=14,R=196,W=R-X;
+  const ink=[17,17,20],mut=[100,100,108],MC={WECO:[88,86,214],PONY:[10,127,140]};
+  const tx=(s,x,y,z,c,b,al)=>{doc.setFont("helvetica",b?"bold":"normal");doc.setFontSize(z);doc.setTextColor(...(c||ink));doc.text(lat(s),x,y,{align:al||"left"})};
+  const reps=MAQS.map(m=>L.per[m].r).filter(Boolean),draft=reps.some(r=>r.estado!=="cerrado");
+  tx("Reporte de paradas de máquina",X,20,17,ink,true);
+  tx(`Línea WECO + PONY   |   ${fmtDL(f)}   |   Turno ${TURNO[t].toLowerCase()}`,X,27,10.5,mut);
+  if(draft){doc.setFillColor(255,244,224);doc.roundedRect(R-30,13.5,30,8,2,2,"F");tx("BORRADOR",R-15,18.8,10,[150,80,0],true,"center")}
+  const op=MAQS.reduce((a,m)=>a+(L.per[m].r?metrics(L.per[m].r).abiertas:0),0);
+  const K=[["Línea parada",L.linea+" min"],["Simultáneo",L.simMin+" min"],["Proceso",L.proc?hhmm(L.proc):"-"],["Disponibilidad",L.disp==null?"-":L.disp.toFixed(1)+"%"],["Sin resolver",String(op)]],kw=(W-4*3)/5;
+  K.forEach(([a,b],i)=>{const x=X+i*(kw+3);doc.setFillColor(244,244,248);doc.roundedRect(x,32,kw,17,2,2,"F");tx(a,x+3,38,8.5,mut);tx(b,x+3,45.5,13,ink,true)});
+  let y=57;
+  // línea de tiempo
+  const pts=[...L.all.flatMap(x=>[x.s,x.e]),...L.wg.flat()];
+  if(pts.length){
+    let lo=Math.min(...pts),hi=Math.max(...pts);if(hi-lo<60)hi=lo+60;
+    const x0=X+18,sw=R-x0,px=v=>x0+(v-lo)/(hi-lo)*sw;
+    tx("Línea de tiempo",X,y,11,ink,true);y+=3;
+    const lane=(n,iv,c)=>{tx(n,X,y+4.3,8.5,mut,true);doc.setFillColor(236,236,241);doc.rect(x0,y,sw,6,"F");doc.setFillColor(...c);iv.forEach(([s,e])=>doc.rect(px(s),y+.8,Math.max(.6,px(e)-px(s)),4.4,"F"));y+=7.5};
+    MAQS.forEach(m=>lane(m,L.per[m].g,MC[m]));lane("LÍNEA",L.lg,[215,0,21]);
+    const a0=toM(L.anchor);for(let i=0;i<=4;i++){const m=((a0+lo+Math.round((hi-lo)*i/4))%1440+1440)%1440;tx(pad(Math.floor(m/60))+":"+pad(m%60),x0+sw*i/4,y+2.5,8,mut,false,i===0?"left":i===4?"right":"center")}
+    y+=11;
+  }
+  const room=h=>{if(y+h>283){doc.addPage();y=18}};
+  MAQS.forEach(m=>{const r=L.per[m].r,k=metrics(r);room(30);
+    doc.setFillColor(...MC[m]);doc.roundedRect(X,y-4.6,18,6.6,1.5,1.5,"F");tx(m,X+9,y,10,[255,255,255],true,"center");
+    tx(!r?"Sin reporte en este turno":`Proceso ${r.ini||"--:--"} a ${r.fin||"--:--"}   |   ${k.st.length} ${k.st.length===1?"parada":"paradas"}   |   ${k.paro} min parados   |   Disp. ${k.disp==null?"-":k.disp.toFixed(1)+"%"}`,X+22,y,9.5,mut);
+    y+=4;if(!r){y+=6;return}
+    if(!k.st.length){tx("Sin paradas registradas.",X,y+3,9.5,mut);y+=12;return}
+    doc.autoTable({startY:y,margin:{left:X,right:14,top:16,bottom:16},theme:"grid",
+      head:[["Inicio","Fin","Min","Tipo","Descripción","Acción tomada","Atendido por","Estado"]],
+      body:k.st.map(p=>[p.ini,p.fin,p.min,tipo(p.tipo)?.d||p.tipo,p.desc,p.acc||"-",(opOf(p.dni)?.f||p.firma||"")+"\nDNI "+(p.dni||"-"),p.res?"Resuelto":"No resuelto"].map(lat)),
+      styles:{font:"helvetica",fontSize:8,cellPadding:1.6,textColor:ink,lineColor:[215,215,222],lineWidth:.15,overflow:"linebreak",valign:"top"},
+      headStyles:{fillColor:MC[m],textColor:[255,255,255],fontStyle:"bold"},rowPageBreak:"avoid",
+      columnStyles:{0:{cellWidth:12},1:{cellWidth:12},2:{cellWidth:10,halign:"right"},3:{cellWidth:24},4:{cellWidth:43},5:{cellWidth:41},6:{cellWidth:23},7:{cellWidth:17}},
+      didParseCell:d=>{if(d.section==="body"&&d.column.index===7&&d.cell.raw==="No resuelto"){d.cell.styles.textColor=[190,0,18];d.cell.styles.fontStyle="bold"}}});
+    y=doc.lastAutoTable.finalY+11;
+  });
+  room(38);
+  if(L.simMin){const s=doc.setFontSize(8.5).splitTextToSize(lat(`WECO ${L.per.WECO.paro} min + PONY ${L.per.PONY.paro} min = ${L.suma} min. De ellos, ${L.simMin} min ocurrieron a la misma hora en las dos máquinas y se cuentan una sola vez: la línea paró ${L.linea} min.`),W);doc.setFont("helvetica","normal");doc.setTextColor(...mut);doc.text(s,X,y-3);y+=s.length*4}
+  y+=20;doc.setDrawColor(120,120,128);doc.setLineWidth(.25);
+  [["Operador de máquina",X+6],["Supervisor de turno",X+W/2+10]].forEach(([n,x])=>{doc.line(x,y,x+70,y);tx(n,x+35,y+5,9,mut,false,"center")});
+  const N=doc.getNumberOfPages(),d=new Date();
+  for(let i=1;i<=N;i++){doc.setPage(i);tx(`Generado el ${fmtD(ymd(d))} a las ${hm(d)}`,X,291,8,mut);tx(`Página ${i} de ${N}`,R,291,8,mut,false,"right")}
+  return doc.output("blob");
+}
+let pdfFile=null;const dp=$("dPdf");
+const closeP=()=>{if(dp.close&&dp.open)dp.close();else dp.removeAttribute("open")};
+$("pdfX").onclick=closeP;dp.addEventListener("click",e=>{if(e.target===dp)closeP()});
+async function openPDF(f,t){
+  if(!MAQS.some(m=>reports[m+"_"+f+"_"+t]))return toast("No hay reporte en este turno");
+  toast("Preparando PDF…");
+  try{await loadPDF()}catch(e){return toast("No se pudo cargar el PDF. Revise su conexión.")}
+  try{const name=`Paradas_${f}_${TURNO[t]==="Día"?"Dia":"Noche"}.pdf`;const b=buildPDF(f,t);
+    pdfFile={name,blob:b,file:null};try{pdfFile.file=new File([b],name,{type:"application/pdf"})}catch(e){}
+  }catch(e){console.error(e);return toast("No se pudo crear el PDF")}
+  let can=false;try{can=!!(pdfFile.file&&navigator.canShare&&navigator.canShare({files:[pdfFile.file]}))}catch(e){}
+  $("pdfS").hidden=!can;$("pdfD").classList.toggle("pri",!can);$("pdfN").textContent=`WECO + PONY · ${fmtDL(f)} · turno ${TURNO[t].toLowerCase()}`;
+  $("toast").classList.remove("on");if(dp.showModal)dp.showModal();else dp.setAttribute("open","");
+}
+$("pdfS").onclick=async()=>{try{await navigator.share({files:[pdfFile.file],title:pdfFile.name});closeP()}catch(e){if(e.name!=="AbortError")toast("No se pudo compartir. Usa Descargar PDF.")}};
+$("pdfD").onclick=()=>{const u=URL.createObjectURL(pdfFile.blob),a=document.createElement("a");a.href=u;a.download=pdfFile.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);closeP();toast("PDF descargado")};
+$("bPdf").onclick=()=>openPDF(fecha,turno);
 setStatus();route();boot();
 }
 </script>
