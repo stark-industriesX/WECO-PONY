@@ -621,7 +621,7 @@ async function flush(){
 async function refresh(){
   if(mode!=="srv")return;
   await flush();
-  try{const d=await api("GET","state");srvBase={reportes:d.reportes||{},cat:d.cat||null};saveCache(srvBase);online=true;lastSync=new Date()}
+  try{const d=await api("GET","state");srvBase={reportes:d.reportes||{},cat:d.cat||null};saveCache(srvBase);online=true;lastSync=new Date();hideBanner()}
   catch(e){online=false}
   applyPending();setStatus();render();
 }
@@ -661,7 +661,7 @@ async function saveCat(){
 function setStatus(){
   const d=$("sDot"),t=$("sTxt");
   if(mode==="db"){d.className="dot on";t.textContent=canWrite?"En línea":"Solo lectura"}
-  else if(mode==="srv"){d.className="dot"+(online&&!pend.length?" on":"");t.textContent=online?(pend.length?"Enviando "+pend.length+"…":"En línea · guardado"):(pend.length?"Sin conexión · "+pend.length+" por enviar":"Sin conexión")}
+  else if(mode==="srv"){d.className="dot"+(online&&!pend.length?" on":"");t.textContent=online?(pend.length?"Enviando "+pend.length+"…":"En línea · guardado"):(pend.length?"Sin conexión · "+pend.length+" por enviar":"Sin conexión · reintentando")}
   else if(mode==="local"){d.className="dot";t.textContent="Este dispositivo"}
   else{d.className="dot";t.textContent="Conectando…"}
 }
@@ -672,9 +672,10 @@ async function boot(){
     clearTimeout(timer);
     let ok=false;try{const d=await api("GET","state");srvBase={reportes:d.reportes||{},cat:d.cat||null};saveCache(srvBase);ok=true}catch(e){}
     let known=false;try{known=localStorage.getItem(SK)==="1"}catch(e){}
-    if(ok||known){
+    if(ok||known||/^https?:$/.test(location.protocol)){
       mode="srv";online=ok;try{localStorage.setItem(SK,"1")}catch(e){}
-      if(!ok){try{srvBase=JSON.parse(localStorage.getItem(CK)||"null")||srvBase}catch(e){}}
+      if(!ok){try{srvBase=JSON.parse(localStorage.getItem(CK)||"null")||srvBase}catch(e){}
+        showBanner("Sin conexión con la base de datos. Puede seguir registrando: lo que guarde queda en este equipo y se envía solo cuando vuelva la conexión.")}
       // rescata registros que versiones anteriores guardaron solo en este equipo
       let mig=false;try{mig=localStorage.getItem(LS+".mig")==="1"}catch(e){}
       if(!mig){let old={};try{old=(JSON.parse(localStorage.getItem(LS)||"{}").reportes)||{}}catch(e){}
